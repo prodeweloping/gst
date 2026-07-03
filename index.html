@@ -133,120 +133,211 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
+    <!-- Google Fonts: Inter & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
-        /* ──────────────────────────────────────────────
-           RESET & BASE  (light background)
-           ────────────────────────────────────────────── */
+        /* ============================================================
+           RESET & BASE
+        ============================================================ */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
-        :root {
-            --blue: #007BFF;
-            --orange: #FF6F00;
-            --footer-bg: #0b1426;
-            --card-bg: #ffffff;
-            --text-primary: #1e293b;
-            --text-secondary: #334155;
-            --text-muted: #64748b;
-            --border-light: #e2e8f0;
-            --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.08), 0 8px 20px rgba(0, 0, 0, 0.04);
-            --radius-card: 28px;
-            --radius-input: 12px;
-            --radius-result: 16px;
-            --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        html {
-            font-size: 16px;
-            -webkit-font-smoothing: antialiased;
-        }
-
+        html,
         body {
+            height: 100%;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background: #f1f5f9;
-            /* soft light gray */
-            padding-top: 75px;
-            /* space for fixed navbar */
+            padding-top: 80px;
+            padding-bottom: 0;
+            overflow-x: hidden;
         }
 
-        /* ──────────────────────────────────────────────
-           NAVBAR  (exactly your original design – white)
-           ────────────────────────────────────────────── */
-        .new-nav {
+        /* ============================================================
+           UNIFIED NAVBAR (fixed top)
+        ============================================================ */
+        nav {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
             z-index: 999;
+            padding: 14px 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: 0 1px 20px rgba(0, 0, 0, 0.03);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+            font-family: 'Poppins', sans-serif;
+            height: 72px;
+            display: flex;
+            align-items: center;
+        }
+        nav.scrolled {
+            padding: 10px 0;
             background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(4px);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, .05);
-            padding: 12px 25px;
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.06);
+        }
+        .nav-container {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+            position: relative;
         }
-
-        .logo {
-            font-size: 32px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-        }
-        .logo-blue {
-            color: var(--blue);
-        }
-        .logo-orange {
-            color: var(--orange);
-        }
-
-        .home-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
+        .nav-left {
             display: flex;
-            flex-direction: column;
             align-items: center;
-            text-decoration: none;
-            transition: opacity var(--transition);
+            gap: 12px;
+            width: 100%;
+            justify-content: space-between;
         }
-        .home-btn:hover {
-            opacity: 0.75;
+        .hamburger {
+            display: block !important;
+            font-size: 1.6rem;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 6px 8px;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            line-height: 1;
+            flex-shrink: 0;
         }
-
-        .home-btn .lines {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
+        .hamburger:hover {
+            color: #cc0000;
+            background: rgba(204, 0, 0, 0.06);
         }
-        .home-btn .lines span {
-            width: 24px;
-            height: 3px;
-            background: #1e293b;
-            border-radius: 10px;
-            transition: background var(--transition);
-        }
-        .home-btn:hover .lines span {
-            background: var(--blue);
-        }
-
-        .home-btn .label {
-            font-size: 10px;
+        .logo {
+            font-size: 1.5rem;
             font-weight: 700;
-            color: #1e293b;
-            margin-top: 3px;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .logo .pro {
+            color: #cc0000;
+        }
+        .logo .toolss {
+            color: #1a2a6c;
+        }
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            object-fit: cover;
+            border-radius: 8px; /* Rounded square — thoda round gol squre */
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        }
+        .nav-links-mobile {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            gap: 0.4rem;
+            padding: 14px 20px 12px;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            margin-top: 8px;
+            background: rgba(255, 255, 255, 0.98);
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-radius: 0 0 16px 16px;
+        }
+        .nav-links-mobile.show {
+            display: flex;
+        }
+        .nav-links-mobile a {
+            padding: 8px 0;
+            font-size: 0.95rem;
+            width: 100%;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+            color: #444;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+        .nav-links-mobile a:last-child {
+            border-bottom: none;
+        }
+        .nav-links-mobile a i {
+            width: 24px;
+            text-align: center;
+            flex-shrink: 0;
+            color: #cc0000;
+        }
+        .nav-links-mobile a.active {
+            color: #cc0000;
+        }
+        .nav-links-mobile a:hover {
+            color: #cc0000;
+            padding-left: 8px;
         }
 
-        /* ──────────────────────────────────────────────
-           MAIN CONTENT  (white calculator card)
-           ────────────────────────────────────────────── */
+        /* ============================================================
+           UNIFIED FOOTER (fixed bottom on mobile, normal on desktop)
+        ============================================================ */
+        footer {
+            font-family: 'Poppins', sans-serif;
+            flex-shrink: 0;
+            width: 100%;
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            color: #e0e0e0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 998;
+            position: relative;
+            padding: 18px 0;
+            margin-top: 40px;
+        }
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .footer-powered {
+            font-size: 1rem;
+            color: #aaaaaa;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+        .footer-powered a {
+            color: #ff6b6b;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .footer-powered a:hover {
+            color: #ff4444;
+            text-decoration: underline;
+        }
+
+        /* ============================================================
+           APP-SPECIFIC STYLES (GST Calculator)
+        ============================================================ */
         main {
             flex: 1;
             display: flex;
@@ -255,23 +346,20 @@
             padding: 30px 20px 20px;
         }
 
-        /* ── White Card ── */
         .calculator {
             width: 100%;
             max-width: 560px;
-            background: var(--card-bg);
-            border-radius: var(--radius-card);
+            background: #ffffff;
+            border-radius: 28px;
             padding: 2.25rem 2rem 2.25rem;
-            box-shadow: var(--shadow-card);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 8px 20px rgba(0, 0, 0, 0.04);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-
         .calculator:hover {
             transform: translateY(-2px);
             box-shadow: 0 25px 70px rgba(0, 0, 0, 0.10);
         }
 
-        /* ── Header ── */
         .calc-header {
             display: flex;
             align-items: center;
@@ -280,38 +368,34 @@
             flex-wrap: wrap;
             gap: 0.5rem;
         }
-
         .calc-header h1 {
             font-size: 1.6rem;
             font-weight: 700;
             letter-spacing: -0.02em;
-            color: var(--text-primary);
+            color: #1e293b;
             line-height: 1.2;
         }
-
         .calc-header .badge {
             font-size: 0.6rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             color: #fff;
-            background: linear-gradient(135deg, var(--blue), var(--orange));
+            background: linear-gradient(135deg, #007BFF, #FF6F00);
             padding: 0.35rem 0.9rem;
             border-radius: 40px;
             user-select: none;
             box-shadow: 0 2px 8px rgba(0, 123, 255, 0.20);
         }
 
-        /* ── Form Groups ── */
         .form-group {
             margin-bottom: 1.3rem;
         }
-
         .form-group label {
             display: block;
             font-size: 0.8rem;
             font-weight: 600;
-            color: var(--text-secondary);
+            color: #334155;
             letter-spacing: 0.02em;
             margin-bottom: 0.4rem;
         }
@@ -321,16 +405,14 @@
             display: flex;
             align-items: center;
             background: #f8fafc;
-            border: 1.5px solid var(--border-light);
-            border-radius: var(--radius-input);
-            transition: border-color var(--transition), box-shadow var(--transition);
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            transition: border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
         .input-wrap:focus-within {
-            border-color: var(--blue);
+            border-color: #007BFF;
             box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.10);
         }
-
         .input-wrap input {
             width: 100%;
             padding: 0.8rem 1rem;
@@ -338,28 +420,24 @@
             background: transparent;
             font-size: 1.05rem;
             font-weight: 500;
-            color: var(--text-primary);
+            color: #1e293b;
             outline: none;
             font-family: inherit;
             min-width: 0;
         }
-
         .input-wrap input::placeholder {
             color: #94a3b8;
             font-weight: 400;
             font-size: 0.95rem;
         }
-
         .input-wrap .suffix {
             padding-right: 1rem;
             font-size: 0.95rem;
             font-weight: 600;
-            color: var(--text-muted);
+            color: #64748b;
             user-select: none;
             white-space: nowrap;
         }
-
-        /* remove spinners */
         .input-wrap input[type="number"]::-webkit-inner-spin-button,
         .input-wrap input[type="number"]::-webkit-outer-spin-button {
             -webkit-appearance: none;
@@ -370,14 +448,12 @@
             appearance: textfield;
         }
 
-        /* ── Radio Group ── */
         .radio-group {
             display: flex;
             gap: 1.5rem;
             margin: 0.1rem 0 0.1rem;
             flex-wrap: wrap;
         }
-
         .radio-option {
             display: flex;
             align-items: center;
@@ -385,19 +461,17 @@
             cursor: pointer;
             font-size: 0.92rem;
             font-weight: 500;
-            color: var(--text-secondary);
-            transition: color var(--transition);
+            color: #334155;
+            transition: color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
             position: relative;
             padding: 0.2rem 0;
         }
-
         .radio-option input[type="radio"] {
             opacity: 0;
             position: absolute;
             width: 0;
             height: 0;
         }
-
         .radio-option .custom-radio {
             flex-shrink: 0;
             width: 20px;
@@ -408,50 +482,43 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all var(--transition);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
             position: relative;
         }
-
         .radio-option .custom-radio::after {
             content: "";
             width: 9px;
             height: 9px;
             border-radius: 50%;
-            background: var(--blue);
+            background: #007BFF;
             transform: scale(0);
-            transition: transform var(--transition);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
         .radio-option input[type="radio"]:checked+.custom-radio {
-            border-color: var(--blue);
+            border-color: #007BFF;
             background: rgba(0, 123, 255, 0.04);
         }
-
         .radio-option input[type="radio"]:checked+.custom-radio::after {
             transform: scale(1);
         }
-
         .radio-option input[type="radio"]:focus-visible+.custom-radio {
             box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
         }
-
         .radio-option:hover {
-            color: var(--text-primary);
+            color: #1e293b;
         }
         .radio-option:hover .custom-radio {
             border-color: #94a3b8;
         }
 
-        /* ── Result Card ── */
         .result-card {
             margin-top: 1.8rem;
             background: #f8fafc;
-            border-radius: var(--radius-result);
+            border-radius: 16px;
             padding: 1.5rem 1.5rem 1.2rem;
-            border: 1px solid var(--border-light);
-            transition: background var(--transition);
+            border: 1px solid #e2e8f0;
+            transition: background 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
         .result-row {
             display: flex;
             justify-content: space-between;
@@ -462,22 +529,19 @@
         .result-row:last-of-type {
             border-bottom: none;
         }
-
         .result-row .label {
             font-size: 0.85rem;
             font-weight: 500;
-            color: var(--text-muted);
+            color: #64748b;
             letter-spacing: 0.01em;
         }
-
         .result-row .value {
             font-size: 1.2rem;
             font-weight: 700;
-            color: var(--text-primary);
+            color: #1e293b;
             letter-spacing: -0.01em;
-            transition: color var(--transition);
+            transition: color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
         .result-row .value.gst-value {
             color: #0a7e3d;
         }
@@ -485,24 +549,21 @@
             color: #1a4f8b;
         }
 
-        /* ── Formula hint ── */
         .formula-hint {
             margin-top: 1.1rem;
             padding-top: 0.9rem;
             border-top: 1px solid #e9edf2;
             font-size: 0.7rem;
-            color: var(--text-muted);
+            color: #64748b;
             text-align: center;
             letter-spacing: 0.02em;
             line-height: 1.5;
         }
-
         .formula-hint span {
             font-weight: 500;
-            color: var(--text-secondary);
+            color: #334155;
         }
 
-        /* ── Error state ── */
         .input-wrap.error {
             border-color: #e74c3c;
             box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.08);
@@ -511,44 +572,73 @@
             color: #b33a2e;
         }
 
-        /* ──────────────────────────────────────────────
-           FOOTER  (exactly your original – dark)
-           ────────────────────────────────────────────── */
-        footer {
-            background: var(--footer-bg);
-            height: 70px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.04);
-            flex-shrink: 0;
-        }
-
-        .design-footer {
-            color: #94a3b8;
-            font-size: 0.9rem;
-        }
-
-        .highlight {
-            color: #facc15;
-            font-weight: 700;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-            transition: color var(--transition);
-        }
-        .highlight:hover {
-            color: #ffe066;
-        }
-
-        /* ──────────────────────────────────────────────
+        /* ============================================================
            RESPONSIVE
-           ────────────────────────────────────────────── */
-        @media (max-width: 640px) {
+        ============================================================ */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 64px;
+                padding-bottom: 60px;
+            }
+            nav {
+                height: 60px;
+                padding: 8px 0;
+            }
+            .nav-container {
+                padding: 0 14px;
+            }
+            .nav-left {
+                gap: 8px;
+            }
+            .hamburger {
+                font-size: 1.5rem;
+                padding: 4px 6px;
+            }
+            .logo {
+                font-size: 1.2rem;
+                gap: 6px;
+            }
+            .logo-icon {
+                width: 28px;
+                height: 28px;
+                border-radius: 6px;
+            }
+            .nav-links-mobile {
+                padding: 12px 16px 10px;
+                gap: 0.4rem;
+            }
+            .nav-links-mobile a {
+                font-size: 0.85rem;
+                padding: 6px 0;
+            }
+            .nav-links-mobile a i {
+                width: 20px;
+                font-size: 0.8rem;
+            }
+
+            footer {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                padding: 12px 0;
+                margin-top: 0;
+                height: 56px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: linear-gradient(145deg, #1a1a2e, #16213e);
+                box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.2);
+                border-top: 1px solid rgba(255, 255, 255, 0.06);
+            }
+            .footer-powered {
+                font-size: 0.85rem;
+            }
+
             .calculator {
                 padding: 1.5rem 1.25rem 1.5rem;
                 border-radius: 24px;
             }
-
             .calc-header h1 {
                 font-size: 1.3rem;
             }
@@ -556,7 +646,6 @@
                 font-size: 0.5rem;
                 padding: 0.25rem 0.7rem;
             }
-
             .input-wrap input {
                 font-size: 0.95rem;
                 padding: 0.7rem 0.85rem;
@@ -565,14 +654,12 @@
                 font-size: 0.85rem;
                 padding-right: 0.85rem;
             }
-
             .radio-group {
                 gap: 1rem;
             }
             .radio-option {
                 font-size: 0.85rem;
             }
-
             .result-card {
                 padding: 1.2rem 1rem 0.9rem;
             }
@@ -582,27 +669,59 @@
             .result-row .label {
                 font-size: 0.78rem;
             }
-
-            .new-nav {
-                padding: 10px 18px;
-            }
-            .logo {
-                font-size: 26px;
-            }
-            .home-btn .lines span {
-                width: 20px;
-                height: 2.5px;
-            }
-
-            footer {
-                height: 60px;
-            }
-            .design-footer {
-                font-size: 0.8rem;
+            main {
+                padding-bottom: 90px;
             }
         }
 
-        @media (max-width: 420px) {
+        @media (max-width: 480px) {
+            body {
+                padding-top: 56px;
+                padding-bottom: 54px;
+            }
+            nav {
+                height: 52px;
+                padding: 6px 0;
+            }
+            .nav-container {
+                padding: 0 12px;
+            }
+            .nav-left {
+                gap: 6px;
+            }
+            .hamburger {
+                font-size: 1.3rem;
+                padding: 3px 5px;
+            }
+            .logo {
+                font-size: 1rem;
+                gap: 4px;
+            }
+            .logo-icon {
+                width: 24px;
+                height: 24px;
+                border-radius: 4px;
+            }
+            .nav-links-mobile {
+                padding: 10px 14px 8px;
+                gap: 0.3rem;
+            }
+            .nav-links-mobile a {
+                font-size: 0.8rem;
+                padding: 5px 0;
+            }
+            .nav-links-mobile a i {
+                width: 18px;
+                font-size: 0.7rem;
+            }
+            footer {
+                height: 50px;
+                padding: 10px 0;
+            }
+            .footer-powered {
+                font-size: 0.75rem;
+            }
+
             .calculator {
                 padding: 1.1rem 0.9rem 1.1rem;
                 border-radius: 20px;
@@ -628,20 +747,54 @@
             .formula-hint {
                 font-size: 0.6rem;
             }
-            .logo {
-                font-size: 22px;
-            }
         }
 
-        @media (max-width: 768px) {
-            footer {
-                position: fixed;
-                left: 0;
-                right: 0;
-                bottom: 0;
+        @media (min-width: 769px) {
+            body {
+                padding-top: 76px;
+                padding-bottom: 0;
             }
-            main {
-                padding-bottom: 90px;
+            nav {
+                height: 76px;
+                padding: 14px 0;
+            }
+            .nav-container {
+                padding: 0 20px;
+            }
+            .nav-left {
+                gap: 12px;
+            }
+            .hamburger {
+                font-size: 1.8rem;
+                padding: 8px 12px;
+            }
+            .logo {
+                font-size: 1.5rem;
+                gap: 8px;
+            }
+            .logo-icon {
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+            }
+            .nav-links-mobile {
+                max-width: 300px;
+                right: 0;
+                left: auto;
+                border-radius: 0 0 16px 16px;
+            }
+            footer {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                right: auto;
+                height: auto;
+                padding: 30px 0;
+                margin-top: 60px;
+                box-shadow: none;
+            }
+            .footer-powered {
+                font-size: 1rem;
             }
         }
 
@@ -649,15 +802,9 @@
             *,
             *::before,
             *::after {
-                transition-duration: 0.01ms !important;
                 animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
             }
-        }
-
-        /* ── accessibility ── */
-        input:focus-visible {
-            outline: 2px solid var(--blue);
-            outline-offset: 2px;
         }
 
         .sr-only {
@@ -670,33 +817,39 @@
             clip: rect(0, 0, 0, 0);
             border: 0;
         }
+
+        input:focus-visible {
+            outline: 2px solid #007BFF;
+            outline-offset: 2px;
+        }
     </style>
 </head>
 
 <body>
 
-    <!-- ════════════════════════════════════════════════
-    NAVBAR  (your original white design)
-    ════════════════════════════════════════════════ -->
-    <nav class="new-nav" aria-label="Main navigation">
-        <div class="logo">
-            <span class="logo-blue">Pro</span>
-            <span class="logo-orange">Toolss</span>
-        </div>
-
-        <button id="homeBtn" class="home-btn" aria-label="Go to Pro Toolss homepage">
-            <div class="lines">
-                <span></span>
-                <span></span>
-                <span></span>
+    <!-- ============================================================
+       UNIFIED NAVBAR (fixed top)
+    ============================================================ -->
+    <nav id="mainNav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="https://www.protoolss.online" class="logo">
+                    <img src="https://i.ibb.co/FkJPMZ8r/Chat-GPT-Image-Jun-18-2026-07-58-22-AM.png" alt="Pro Toolss Logo" class="logo-icon" />
+                    <span class="pro">Pro</span><span class="toolss">Toolss</span>
+                </a>
+                <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
             </div>
-            <span class="label">Home</span>
-        </button>
+            <div class="nav-links-mobile" id="navLinksMobile">
+                <a href="https://www.protoolss.online" class="active"><i class="fas fa-home"></i> Home</a>
+            </div>
+        </div>
     </nav>
 
-    <!-- ════════════════════════════════════════════════
-    MAIN  –  GST CALCULATOR (White Card)
-    ════════════════════════════════════════════════ -->
+    <!-- ============================================================
+       MAIN CONTENT – GST Calculator
+    ============================================================ -->
     <main role="main" aria-labelledby="calc-title">
 
         <div class="calculator">
@@ -760,22 +913,65 @@
         </div>
     </main>
 
-    <!-- ════════════════════════════════════════════════
-    FOOTER  (your original dark design)
-    ════════════════════════════════════════════════ -->
+    <!-- ============================================================
+       UNIFIED FOOTER (fixed bottom on mobile, normal on desktop)
+    ============================================================ -->
     <footer>
-        <div class="design-footer">
-            Design by
-            <a href="https://www.protoolss.online" target="_blank" rel="noopener noreferrer" class="highlight">
-                Pro Toolss
-            </a>
+        <div class="footer-content">
+            <div class="footer-powered">
+                Powered by
+                <a href="https://www.protoolss.online" target="_blank" rel="noopener noreferrer">www.protoolss.online</a>
+            </div>
         </div>
     </footer>
 
-    <!-- ════════════════════════════════════════════════
-    JAVASCRIPT  –  GST Calculator Logic
-    ════════════════════════════════════════════════ -->
+    <!-- ============================================================
+       SCRIPTS (UNIFIED NAVBAR + GST CALCULATOR LOGIC)
+    ============================================================ -->
     <script>
+        // ============================================================
+        // UNIFIED NAVBAR SCRIPTS (Hamburger, scroll)
+        // ============================================================
+        (function() {
+            const nav = document.getElementById('mainNav');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) nav.classList.add('scrolled');
+                else nav.classList.remove('scrolled');
+            });
+
+            const hamburger = document.getElementById('hamburgerBtn');
+            const navLinksMobile = document.getElementById('navLinksMobile');
+
+            hamburger.addEventListener('click', function(e) {
+                e.stopPropagation();
+                navLinksMobile.classList.toggle('show');
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+
+            document.querySelectorAll('#navLinksMobile a').forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinksMobile.classList.remove('show');
+                    const icon = hamburger.querySelector('i');
+                    icon.classList.add('fa-bars');
+                    icon.classList.remove('fa-times');
+                });
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('nav') && navLinksMobile.classList.contains('show')) {
+                    navLinksMobile.classList.remove('show');
+                    const icon = hamburger.querySelector('i');
+                    icon.classList.add('fa-bars');
+                    icon.classList.remove('fa-times');
+                }
+            });
+        })();
+
+        // ============================================================
+        // GST CALCULATOR LOGIC (unchanged)
+        // ============================================================
         (function() {
             'use strict';
 
@@ -789,11 +985,6 @@
             const formulaText = document.getElementById('formulaText');
             const amountWrap = document.getElementById('amountWrap');
             const rateWrap = document.getElementById('rateWrap');
-
-            // ── Navbar Home button ──
-            document.getElementById('homeBtn').addEventListener('click', function() {
-                window.location.href = 'https://www.protoolss.online';
-            });
 
             // ── state ──
             let currentMode = 'exclude';
